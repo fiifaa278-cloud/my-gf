@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For My Girlfriend ❤️</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      background: #fff0f5;
+      padding: 50px 20px;
+      text-align: center;
+    }
+    img {
+      width: 250px;
+      border-radius: 10px;
+      margin-top: 20px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .yes { background-color: #2196f3; color: white; } /* blue */
+    .no { background-color: #f44336; color: white; }  /* red */
+    .step {
+      margin-top: 20px;
+      color: #ff69b4; /* pink text for next steps */
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h1 id="firstText" style="color:black;">som sur muy ban ot</h1>
+
+<div id="buttons">
+  <button class="no" onclick="alert('You clicked No 😢')">No</button>
+  <button class="yes" onclick="showNextStep()">Yes</button>
+</div>
+
+<div id="container"></div>
+
+<script>
+  const steps = [
+    { img: "model.jpg", text: "💐reab ka ng b ban te 😘" },
+    
+  ];
+
+  let currentStep = 0;
+
+  function showNextStep() {
+    if(currentStep < steps.length) {
+      // Hide all buttons after first click
+      if(currentStep === 0) {
+        document.getElementById("buttons").style.display = "none";
+        document.getElementById("firstText").style.display = "none";
+      }
+
+      const container = document.getElementById("container");
+      const stepDiv = document.createElement("div");
+      stepDiv.classList.add("step");
+
+      const img = document.createElement("img");
+      img.src = steps[currentStep].img;
+      img.alt = "Love Image";
+
+      const p = document.createElement("p");
+      p.innerText = steps[currentStep].text;
+
+      stepDiv.appendChild(img);
+      stepDiv.appendChild(p);
+
+      container.appendChild(stepDiv);
+
+      currentStep++;
+    }
+  }
+</script>
+
+</body>
+</html>
